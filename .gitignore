@@ -1,2 +1,13 @@
+.env
+.env.local
+# Base de données de développement
+Modules/L2_SGBD_Dev/
+
+# Dépendances installées par Composer
+vendor/
+.env*
+!.env.example
+Modules/L1_C/obj/
+Modules/L1_C/bin/
 # Ignoring Local SAE Folder
 SAE/
