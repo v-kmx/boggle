@@ -2,7 +2,7 @@
 .env.local
 # Base de données de développement
 Modules/L2_SGBD_Dev/
-
+Modules/L1bis_Java_Dev/
 # Dépendances installées par Composer
 vendor/
 .env*
