@@ -20,7 +20,7 @@ if (is_file($env_path)) {
     }
 }
 
-define('APP_ENV', env('APP_ENV', 'development'));          // development | production
+define('APP_ENV', env('APP_ENV', 'development')); // development | production
 define('APP_URL', rtrim(env('APP_URL', 'http://localhost:8000'), '/'));
 
 ini_set('display_errors', APP_ENV === 'production' ? '0' : '1');

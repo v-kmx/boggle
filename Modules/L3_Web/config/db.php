@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Retourne LA connexion PostgreSQL (créée une seule fois par requête).
- */
 function db(): PDO
 {
     static $pdo = null;
@@ -13,7 +10,6 @@ function db(): PDO
 
     $url = env('DATABASE_URL');
     if ($url !== null) {
-        // Format des hébergeurs : postgresql://utilisateur:motdepasse@hote:5432/base
         $cnx_string = parse_url($url);
         $config = [
             'DB_HOST' => $cnx_string['host'] ?? 'localhost',
@@ -38,12 +34,12 @@ function db(): PDO
         $pdo = new PDO($dsn, $config['DB_USER'], $config['DB_PASS'], [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,   // vraies requêtes préparées (anti-injection SQL)
+            PDO::ATTR_EMULATE_PREPARES => false,
         ]);
     } catch (PDOException $e) {
-        error_log('Could not connect to database : '.$e->getMessage());   // le détail va dans les journaux
+        error_log('Could not connect to database : '.$e->getMessage());
         http_response_code(500);
-        exit('Service currently unavailable. Please try later.');                    // message neutre pour le joueur
+        exit('Service currently unavailable. Please try later.');
     }
 
     return $pdo;
