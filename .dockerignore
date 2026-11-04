@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+.idea
+SAE
+**/.env
+**/.env.*
+!**/.env.example
+**/vendor
+**/github_token
+*.md
+*.zip
+Modules/L1_C/obj
+Modules/L1_C/bin
+Modules/L1bis_Java_Dev
+Modules/L2_SGBD_Dev
