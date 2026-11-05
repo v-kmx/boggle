@@ -7,12 +7,12 @@
 </head>
 <body>
     <!-- Page header -->
-    <?php include __DIR__.'/includes/header.php';?>
+    <?php include __DIR__.'/../includes/header.php';?>
     <!-- Main body -->
     <main>
         
     </main>
     <!-- Page footer -->
-    <?php include __DIR__.'/includes/footer.php';?>
+    <?php include __DIR__.'/../includes/footer.php';?>
 </body>
 </html>
