@@ -22,4 +22,15 @@ function check_csrf(): void
         exit('Request Denied.');
     }
 }
+function redirect(string $path): never
+{
+    header('Location: '.$path);
+    exit;
+}
+
+function is_logged_in(): bool
+{
+    return !empty($_SESSION['user_id']);
+}
+
 ?>
