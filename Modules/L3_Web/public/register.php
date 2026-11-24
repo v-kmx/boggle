@@ -43,16 +43,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('/login.php?inscrit=1');
 
     } catch (InvalidArgumentException $e) {
-        // Messages écrits pour l'utilisateur : on peut les afficher
         $err = $e->getMessage();
     } catch (PDOException $e) {
         if (isset($pdo) && $pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        if ($e->getCode() === '23505') { // violation d'unicité : pseudo ou email déjà pris
+        if ($e->getCode() === '23505') {
             $err = 'Ce pseudo ou cette adresse email est déjà utilisé.';
         } else {
-            error_log('register: ' . $e->getMessage()); // jamais affiché à l'écran
+            error_log('register: ' . $e->getMessage());
             $err = 'Une erreur est survenue, réessaie plus tard.';
         }
     }
@@ -63,12 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription | V-kmx's Boggle</title>
+    <title>Inscription | Boogle!</title>
 </head>
 <body>
     <?php include __DIR__ . '/../includes/header.php'; ?>
     <main class="root">
-        <h1>Créer un compte</h1>
+        <h1 class="mf_title">Créer un compte</h1>
 
         <?php if ($err !== null): ?>
             <p class="error" role="alert"><?= e($err) ?></p>

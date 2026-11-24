@@ -35,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($user === null) {
-        // Compte inconnu : on fait quand même un calcul de hash pour ne pas répondre plus vite
         password_hash($password, PASSWORD_DEFAULT);
     }
 
@@ -48,12 +47,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion | V-kmx's Boggle</title>
+    <title>Connexion | Boogle!</title>
 </head>
 <body>
     <?php include __DIR__.'/../includes/header.php';?>
     <main class="root">
-        <h1>Connexion</h1>
+        <h1 class="mf_title">Connexion</h1>
         <?php if ($justRegistered): ?>
             <p class="success" role="status">Compte créé, vous pouvez désormais vous connecter!</p>
         <?php endif;?>
@@ -72,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit">Se connecter</button>
         </form>
         <p>
-            <a href="/accountrecovery.php">Mot de passe oublié?</a>
+            Mot de passe oublié? <a href="/accountrecovery.php">Récupérer votre compte</a>
         </p>
         <hr>
         <p>
