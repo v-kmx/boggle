@@ -1,3 +1,4 @@
+<?php require __DIR__.'/../includes/init.php';?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
