@@ -18,46 +18,59 @@ $games = [
 </head>
 <body>
     <?php include __DIR__.'/../includes/header.php';?>
-    <main class="root">
+    <main class="root wide">
         <h1 class="mf_title">Menu</h1>
 
-        <section class="gamemodes_container">
-            <h2 class="subtitle">Jouer</h2>
-            <section class="singleplayer_container">
-                <a href="/game.php" id="btn_new_game_singleplayer">Nouvelle partie</a>
-            </section>
-            <section class="multiplayer_container">
-                <a href="/lobby.php" id="btn_multiplayer">Créer un salon multijoueur</a>
-                <a href="/lobbies.php" id="btn_lobbies">Rechercher une partie</a>
-            </section>
-        </section>
+        <div class="menu-layout">
+            <section class="block">
+                <h2 class="subtitle">Jouer</h2>
+                <div class="mode-cards">
+                    <article class="mode-card">
+                        <img class="mode-icon" src="/assets/img/solo.png" alt="" width="128" height="128">
+                        <h3 class="boxtitle">Solo</h3>
+                        <p>Partie classique de Boggle en solo! Pourrez-vous trouvez tous les mots de la grille?</p>
+                        <div class="card-actions">
+                            <a href="/game.php" id="btn_new_game_singleplayer">Nouvelle partie</a>
+                        </div>
+                    </article>
 
-        <section class="history">
-            <h2 class="subtitle">Historique des parties</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>N°</th>
-                        <th>Date</th>
-                        <th>Joueurs</th>
-                        <th>Score</th>
-                        <th>Statut</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($games as $game): ?>
+                    <article class="mode-card">
+                        <img class="mode-icon" src="/assets/img/multiplayer.png" alt="" width="128" height="128">
+                        <h3 class="boxtitle">Multijoueur</h3>
+                        <p>Partie classique de Boggle en <strong>Multijoueur</strong>! Trouvez tous les mots de la grille avec vos amis!</p>
+                        <div class="card-actions">
+                            <a href="/lobby.php" id="btn_multiplayer">Créer un salon multijoueur</a>
+                            <a href="/lobbies.php" id="btn_lobbies">Rechercher une partie</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="block">
+                <h2 class="subtitle">Historique des parties</h2>
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= e((string) $game['id']) ?></td>
-                            <td><?= e($game['date']) ?></td>
-                            <td><?= e($game['players']) ?></td>
-                            <td><?= e((string) $game['score']) ?></td>
-                            <td><?= e($game['status']) ?></td>
+                            <th>Date</th>
+                            <th>Joueurs</th>
+                            <th>Score</th>
+                            <th>Statut</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-            <p><a href="/history.php">Voir tout l'historique</a></p>
-        </section>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($games as $game): ?>
+                            <tr>
+                                <td><?= e($game['date']) ?></td>
+                                <td><?= e($game['players']) ?></td>
+                                <td><?= e((string) $game['score']) ?></td>
+                                <td><?= e($game['status']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <p><a href="/history.php">Voir tout l'historique</a></p>
+            </section>
+        </div>
     </main>
     <?php include __DIR__.'/../includes/footer.php';?>
 </body>

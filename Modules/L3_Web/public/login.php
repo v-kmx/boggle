@@ -41,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $err = 'Identifiant ou mot de passe incorrect.';
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -52,17 +51,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <?php include __DIR__.'/../includes/header.php';?>
-    <main class="root">
-        <h1 class="mf_title">Connexion</h1>
+    <main class="root auth-page">
+        <h1>Connexion</h1>
         <?php if ($justRegistered): ?>
-            <p class="success" role="status">Compte créé, vous pouvez désormais vous connecter!</p>
+            <p class="success" role="status">Compte créé, vous pouvez désormais vous connecter !</p>
         <?php endif;?>
 
         <?php if ($err !== null): ?>
             <p class="error" role="alert"><?= e($err) ?></p>
         <?php endif;?>
 
-        <form method="post" action="/login.php">
+        <form method="post" action="/login.php" class="auth-form">
             <label for="identifier">Pseudo ou Adresse mail</label>
             <input type="text" id="identifier" name="identifier" value="<?= e($identifier) ?>" autocomplete="username">
 

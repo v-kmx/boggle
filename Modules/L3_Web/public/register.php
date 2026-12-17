@@ -66,15 +66,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="/assets/src/style.css">
 </head>
 <body>
-    <?php include __DIR__ . '/../includes/header.php'; ?>
-    <main class="root">
+    <?php include __DIR__.'/../includes/header.php';?>
+    <main class="root auth-page">
         <h1 class="mf_title">Créer un compte</h1>
 
         <?php if ($err !== null): ?>
             <p class="error" role="alert"><?= e($err) ?></p>
         <?php endif; ?>
 
-        <form method="post" action="/register.php">
+        <form method="post" action="/register.php" class="auth-form">
             <label for="username">Pseudo</label>
             <input type="text" id="username" name="username" value="<?= e($username) ?>"
                    required minlength="3" maxlength="30" autocomplete="username">

@@ -20,8 +20,8 @@ $grid = [
 <body>
     <?php include __DIR__.'/../includes/header.php';?>
     <main class="root">
-        <h1 class="mftitle">Partie solo</h1>
-        <p>Grille : 4x4</p>
+        <h1 class="mf_title">Partie solo</h1>
+        <p class="minitext">Grille : 4x4</p>
 
         <div class="gameactions">
             <a href="/main.php" class="btn_quit">Quitter</a>
@@ -39,10 +39,10 @@ $grid = [
                 </section>
             </div>
 
-            <div class="board" aria-label="Grille de lettres">
+            <div class="board" aria-label="grille de lettres">
                 <?php foreach ($grid as $row): ?>
                     <?php foreach ($row as $letter): ?>
-                        <div span="tile"><?= e($letter) ?></span>
+                        <div class="tile"><?= e($letter) ?></div>
                     <?php endforeach; ?>
                 <?php endforeach; ?>
             </div>
@@ -58,7 +58,7 @@ $grid = [
 
         <form class="panel_wordentry">
             <fieldset>
-                <label for="word">Vous avez repéré un mot? Ecrivez-le !</label>
+                <label for="word">Vous avez repéré un mot ? Écrivez-le !</label>
                 <input id="word" autocomplete="off">
                 <button type="submit">Valider le mot</button>
             </fieldset>
