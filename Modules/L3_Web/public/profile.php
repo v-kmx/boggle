@@ -43,15 +43,15 @@ $registeredOn = (new DateTime($profile['date_inscription']))->format('d/m/Y');
                 </tr>
                 <tr>
                     <th scope="row">Nom</th>
-                    <td><?= e($profile['nom'] ?? '') ?: '—' ?></td>
+                    <td><?= e($profile['nom'] ?? '') ?: '' ?></td>
                 </tr>
                 <tr>
                     <th scope="row">Prénom</th>
-                    <td><?= e($profile['prenom'] ?? '') ?: '—' ?></td>
+                    <td><?= e($profile['prenom'] ?? '') ?: '' ?></td>
                 </tr>
                 <tr>
                     <th scope="row">Bio</th>
-                    <td><?= e($profile['bio'] ?? '') ?: '—' ?></td>
+                    <td><?= e($profile['bio'] ?? '') ?: '' ?></td>
                 </tr>
             </tbody>
         </table>
