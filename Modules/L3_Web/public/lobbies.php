@@ -8,7 +8,9 @@
 <body>
     <?php include __DIR__.'/../includes/header.php';?>
     <main class="root">
-
+        <h1 class="mf_title">Recherche de parties en multijoueur</h1>
+        <p>Les lobbies (Salons multijoueurs) sont encore en préparation!<br>Les parties à plusieurs ne sont pas encore disponibles mais arriveront bientôt.</p>
+        <p><a href="/main.php">Retour au menu</a></p>
     </main>
     <?php include __DIR__.'/../includes/footer.php';?>
 </body>
