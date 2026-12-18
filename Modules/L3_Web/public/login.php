@@ -12,6 +12,7 @@ $justRegistered = isset($_GET['inscrit']);
 $justReset = isset($_GET['reinit']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
     $identifier = trim($_POST['identifier'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -66,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif;?>
 
         <form method="post" action="/login.php" class="auth-form">
+            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
             <label for="identifier">Pseudo ou Adresse mail</label>
             <input type="text" id="identifier" name="identifier" value="<?= e($identifier) ?>" autocomplete="username">
 

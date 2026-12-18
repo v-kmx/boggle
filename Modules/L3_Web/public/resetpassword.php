@@ -21,6 +21,7 @@ if (preg_match('/^[0-9a-f]{64}$/', $token)) {
 }
 
 if ($valid && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
     $password = $_POST['password'] ?? '';
     $password2 = $_POST['password2'] ?? '';
 

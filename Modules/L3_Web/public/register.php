@@ -11,6 +11,7 @@ $username = '';
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
     $username = trim($_POST['username'] ?? '');
     $email = trim($_POST['email'] ?? '');
 
@@ -75,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="post" action="/register.php" class="auth-form">
+            <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
             <label for="username">Pseudo</label>
             <input type="text" id="username" name="username" value="<?= e($username) ?>"
                    required minlength="3" maxlength="30" autocomplete="username">

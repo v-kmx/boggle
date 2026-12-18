@@ -10,6 +10,7 @@ $sent = false;
 $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
     $email = strtolower(trim($_POST['email'] ?? ''));
 
     if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -79,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post" action="/accountrecovery.php" class="auth-form">
+        <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
         <label for="email">Adresse email</label>
         <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
         <button type="submit">Envoyer le lien</button>
