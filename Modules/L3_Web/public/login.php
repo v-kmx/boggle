@@ -9,6 +9,7 @@ if (is_logged_in()) {
 $err = null;
 $identifier = '';
 $justRegistered = isset($_GET['inscrit']);
+$justReset = isset($_GET['reinit']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifier = trim($_POST['identifier'] ?? '');
@@ -53,6 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include __DIR__.'/../includes/header.php';?>
     <main class="root auth-page">
         <h1>Connexion</h1>
+        <?php if ($justReset): ?>
+            <p class="success">Mot de passe modifié, tu peux te connecter.</p>
+        <?php endif; ?> 
         <?php if ($justRegistered): ?>
             <p class="success" role="status">Compte créé, vous pouvez désormais vous connecter !</p>
         <?php endif;?>
