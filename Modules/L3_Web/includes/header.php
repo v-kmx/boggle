@@ -9,6 +9,7 @@
                 <img src="/assets/img/defaultAvatar.png" alt="Profile">
             </a>
             <form action="/logout.php" method="post">
+                <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                 <button type="submit" class="logout_btn">Déconnexion</button>
             </form>
         </nav>
