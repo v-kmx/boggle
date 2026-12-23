@@ -43,12 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $baseUrl = rtrim(getenv('APP_URL') ?: 'http://localhost:8000', '/');
                 $link = $baseUrl.'/resetpassword.php?token='.$token;
 
-                Mailer::send(
-                    $email,
-                    'Boogle! (par vkmx) - Réinitialisation du mot de passe',
-                    "Bonjour,\n\nVous avez demandé une réinitialisation de votre mot de passe. Ouvrez ce lien pour procéder (valable 10 minutes, usage unique) :\n\n"
-                    . $link
-                );
+                Mailer::sendPasswordReset($email, $link);
             }
         } catch (Throwable $e) {
             if (isset($pdo) && $pdo->inTransaction()) {
